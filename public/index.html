@@ -197,7 +197,7 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);pad
         <button class="btn" id="loginBtn">دخول</button>
       </div>
       <div class="err" id="loginErr"></div>
-      <p class="sub" style="margin-top:8px">للتجربة: كلمة السر الافتراضية 1234 — وتتغير من متغيرات البيئة عند النشر.</p>
+      
     </div>
     <div class="panel hidden" id="adminPanel">
       <div class="tabs" id="adminTabs">
@@ -463,7 +463,7 @@ function loadSettingsTab(){
       <button class="btn" onclick="saveWhats()">حفظ الرقم</button>
     </div>
     <p class="sub" style="margin-top:10px">زر «إشعار المحل واتساب» بعد تأكيد الطلب يفتح واتساب برسالة جاهزة على هذا الرقم. الإشعار التلقائي الكامل يحتاج واتساب أعمال باسم المحل عند التنفيذ الحقيقي.</p>
-    <div class="note">غيّر كلمة سر اللوحة من متغير البيئة OWNER_PIN في إعدادات الاستضافة، ولا تتركها 1234 على موقع منشور.</div>`;
+    <div class="note">كلمة سر اللوحة محفوظة في إعدادات الاستضافة.</div>`;
 }
 async function saveWhats(){
   try{const d=await api('/api/admin/whatsapp',{method:'POST',body:JSON.stringify({whatsapp:$('#waNum').value})});
