@@ -346,7 +346,7 @@ async function loadSettings(){try{shopWhats=(await api('/api/settings')).whatsap
 function renderMenu(){
   const items=menu.filter(m=>cat==='all'||m.cat===cat);
   $('#menuGrid').innerHTML=items.length?items.map(m=>`
-    <div class="card tilt"><div class="cardimg ${esc(m.cat||'coffee')}"></div>
+    <div class="card tilt"><div class="cardimg" style="background-image:var(--img-${m.cat==='bakery'?'croissant':m.cat==='food'?'tray':'latte'})"></div>
       <h3>${esc(m.nameAr)}</h3><div class="en">${esc(m.nameEn||'')}</div>
       <p class="desc">${esc(m.descAr||'')}</p>
       <div class="row"><span class="price">${AED(m.price)}</span>
