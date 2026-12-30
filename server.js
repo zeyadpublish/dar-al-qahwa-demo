@@ -139,10 +139,10 @@ const server = http.createServer(async (req, res) => {
   }
 
   // ملفات ثابتة
-  const file = p === '/' ? 'index.html' : p.slice(1);
+  const file = p === '/' ? 'index.html' : (p === '/admin' || p === '/admin/') ? 'admin.html' : p.slice(1);
   const fp = path.join(PUBLIC, file);
   if (!fp.startsWith(PUBLIC) || !fs.existsSync(fp) || fs.statSync(fp).isDirectory()) { res.writeHead(404); return res.end('Not found'); }
-  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml' };
+  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
   res.writeHead(200, { 'Content-Type': types[path.extname(fp)] || 'application/octet-stream' });
   fs.createReadStream(fp).pipe(res);
 });
