@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دار القهوة — موقع ونظام طلبات تجريبي</title>
+<meta name="description" content="نموذج شغال لموقع محل بنظام طلبات: منيو، طلب، دفع تجريبي، تتبع، لوحة محل وتقارير.">
+<style>
+:root{--bg:#0d0a07;--bg2:#171008;--card:#1e150c;--card2:#261a0f;--gold:#d4a94e;--gold2:#f0d08a;--text:#f5ead6;--muted:#c9b48f;--line:#3a2a16;--green:#25d366;--red:#e0655a;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#3a270f 0,transparent 60%),radial-gradient(800px 400px at 10% 10%,#2a1c0a 0,transparent 55%),var(--bg);color:var(--text);line-height:1.7}
+a{color:var(--gold2)}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(13,10,7,.85);border-bottom:1px solid var(--line)}
+.nav{max-width:1150px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:var(--gold2)}
+.logo .mark{width:42px;height:42px;border:2px solid var(--gold);border-radius:50% 50% 14px 14px;display:grid;place-items:center;font-size:20px;background:linear-gradient(160deg,#2c1e0e,#171008);animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.nav nav{display:flex;gap:14px;flex-wrap:wrap;margin-inline-start:auto}
+.nav nav a{color:var(--text);text-decoration:none;font-size:15px}
+.nav nav a:hover{color:var(--gold2)}
+main{max-width:1150px;margin:auto;padding:0 18px 70px}
+.hero{text-align:center;padding:64px 10px 40px;animation:rise .8s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .badge{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:3px 16px;font-size:13px;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.25;background:linear-gradient(90deg,var(--gold2),var(--gold),#fff2d5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:680px;margin:14px auto 24px;font-size:17px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),#b8862f);color:#1a1206;font-weight:800;border:none;border-radius:999px;padding:12px 30px;font-size:16px;cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(212,169,78,.3)}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.btn.small{padding:7px 18px;font-size:14px}
+.btn.green{background:var(--green);color:#06280f}
+.btn.danger{background:transparent;border:1px solid var(--red);color:var(--red)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+section{padding:38px 0 8px}
+h2{font-size:28px;color:var(--gold2);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:20px}
+.cats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.cats button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 22px;font-size:15px;cursor:pointer}
+.cats button.active{background:linear-gradient(135deg,var(--gold),#b8862f);color:#1a1206;font-weight:800;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:.25s;animation:rise .5s ease both}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card .emoji{font-size:42px}
+.card h3{font-size:19px;margin:8px 0 2px}
+.card .en{color:var(--muted);font-size:13px}
+.card .desc{color:var(--muted);font-size:14px;min-height:44px}
+.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.price{color:var(--gold2);font-weight:800;font-size:18px}
+.qty{display:inline-flex;align-items:center;gap:10px;background:#120c06;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.qty button{background:none;border:none;color:var(--gold2);font-size:18px;cursor:pointer;width:22px}
+.panel{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:16px}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+input,select,textarea{width:100%;background:#120c06;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 14px;font-size:15px;font-family:inherit}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.radios{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.radios label{flex:1;min-width:130px;margin:0;background:#120c06;border:1px solid var(--line);border-radius:12px;padding:11px;text-align:center;cursor:pointer;color:var(--text);font-size:15px}
+.radios input{width:auto;margin-inline-end:6px;accent-color:var(--gold)}
+.radios label:has(input:checked){border-color:var(--gold);background:#241809}
+.cartline{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.total{font-size:20px;font-weight:800;color:var(--gold2);text-align:left;margin-top:12px}
+.note{background:#241809;border:1px solid var(--gold);border-radius:12px;padding:12px 16px;font-size:14px;color:var(--gold2);margin-top:14px}
+.err{color:var(--red);font-size:14px;margin-top:8px;min-height:20px}
+.ok{color:var(--green)}
+.hidden{display:none!important}
+.confirm{text-align:center;padding:34px 20px}
+.confirm .code{font-size:32px;font-weight:800;color:var(--gold2);letter-spacing:1px}
+.paidbadge{display:inline-block;background:var(--green);color:#06280f;font-weight:800;border-radius:999px;padding:3px 18px;margin:10px 0}
+.cashbadge{display:inline-block;background:#3a2a16;color:var(--gold2);font-weight:700;border-radius:999px;padding:3px 18px;margin:10px 0}
+.timeline{display:flex;justify-content:space-between;margin:26px 6px 8px;position:relative}
+.timeline:before{content:"";position:absolute;top:13px;right:8%;left:8%;height:3px;background:var(--line)}
+.tstep{text-align:center;flex:1;position:relative;font-size:13px;color:var(--muted)}
+.tstep .dot{width:28px;height:28px;border-radius:50%;background:#120c06;border:2px solid var(--line);margin:0 auto 6px;display:grid;place-items:center;font-size:13px;position:relative;z-index:1}
+.tstep.done{color:var(--gold2)}
+.tstep.done .dot{background:var(--gold);border-color:var(--gold);color:#1a1206;font-weight:800}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 20px;cursor:pointer;font-size:15px}
+.tabs button.active{background:linear-gradient(135deg,var(--gold),#b8862f);color:#1a1206;font-weight:800}
+.order{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:#171008}
+.order .head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.status{border-radius:999px;padding:2px 14px;font-size:13px;font-weight:700;background:#3a2a16;color:var(--gold2)}
+.status.delivered{background:var(--green);color:#06280f}
+.status.cancelled{background:var(--red);color:#2b0a07}
+.order select{width:auto;padding:6px 10px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.stat{background:#171008;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--gold2)}
+.stat span{color:var(--muted);font-size:13px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:170px;padding:16px 6px 0;border-bottom:2px solid var(--line);overflow-x:auto}
+.bar{flex:1;min-width:26px;background:linear-gradient(180deg,var(--gold2),#b8862f);border-radius:8px 8px 0 0;position:relative;animation:grow .7s ease both}
+@keyframes grow{from{height:0}}
+.bar span{position:absolute;top:-22px;right:0;left:0;text-align:center;font-size:11px;color:var(--muted)}
+.chartlabels{display:flex;gap:6px;padding:6px 6px 0;overflow-x:auto}
+.chartlabels div{flex:1;min-width:26px;text-align:center;font-size:11px;color:var(--muted)}
+.menurow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#171008}
+.menurow input{width:auto}
+.menurow .grow{flex:1;min-width:140px}
+.iconbtn{background:#120c06;border:1px solid var(--line);color:var(--gold2);border-radius:10px;padding:7px 12px;cursor:pointer;font-size:14px}
+.offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.offer .card{text-align:center;padding:30px 22px}
+.offer .big{font-size:38px;font-weight:800;color:var(--gold2)}
+.offer ul{list-style:none;color:var(--muted);margin:14px 0}
+.offer li{padding:4px 0}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);padding:28px 18px;font-size:14px}
+.toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%);background:var(--gold);color:#1a1206;font-weight:700;border-radius:999px;padding:10px 26px;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.3s}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="logo"><span class="mark">☕</span> دار القهوة</div>
+  <nav>
+    <a href="#menu">المنيو</a><a href="#order">اطلب</a><a href="#track">تتبع طلبك</a><a href="#admin">لوحة المحل</a><a href="#offer">عرضنا للمحلات</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="hero">
+    <span class="badge">نموذج شغّال — جرّبه بنفسك</span>
+    <h1>قهوتك توصل لين عندك<br>بطلب واحد ورقم متابعة</h1>
+    <p>هذا نموذج حي لموقع محل بنظام طلبات متكامل: اطلب من المنيو، ادفع، خذ رقم طلبك وتابع حالته — ومن جهة المحل توصل الطلبات للوحة تحكم فيها تقارير مبيعات وإدارة منيو وأسعار.</p>
+    <a class="btn" href="#menu">شوف المنيو واطلب</a>
+  </div>
+
+  <section id="menu">
+    <h2>المنيو</h2>
+    <p class="sub">اختر أصنافك وحدد الكمية، وبعدها أكمل الطلب تحت.</p>
+    <div class="cats" id="cats">
+      <button data-cat="all" class="active">الكل</button>
+      <button data-cat="coffee">قهوة</button>
+      <button data-cat="bakery">مخبوزات</button>
+      <button data-cat="food">أكل</button>
+    </div>
+    <div class="grid" id="menuGrid"><p class="sub">جاري تحميل المنيو…</p></div>
+  </section>
+
+  <section id="order">
+    <h2>إتمام الطلب</h2>
+    <p class="sub">سلتك وبياناتك وطريقة الدفع — كلها في خطوة واحدة.</p>
+    <div class="panel" id="checkoutPanel">
+      <div id="cartBox"><p class="sub">سلتك فاضية — اختر صنفًا من المنيو فوق.</p></div>
+      <div class="total" id="cartTotal"></div>
+      <div class="cols">
+        <div><label>الاسم</label><input id="fName" placeholder="اسمك الكريم"></div>
+        <div><label>رقم الهاتف</label><input id="fPhone" placeholder="05x xxx xxxx" inputmode="tel"></div>
+      </div>
+      <label>طريقة الاستلام</label>
+      <div class="radios">
+        <label><input type="radio" name="type" value="pickup" checked> استلام من المحل</label>
+        <label><input type="radio" name="type" value="delivery"> توصيل</label>
+      </div>
+      <div id="addrBox" class="hidden"><label>عنوان التوصيل</label><input id="fAddress" placeholder="المنطقة، الشارع، رقم البناية"></div>
+      <label>طريقة الدفع</label>
+      <div class="radios">
+        <label><input type="radio" name="pay" value="card" checked> بطاقة أونلاين</label>
+        <label><input type="radio" name="pay" value="applepay"> Apple Pay</label>
+        <label><input type="radio" name="pay" value="cash"> نقدًا</label>
+      </div>
+      <div id="cardBox">
+        <div class="cols">
+          <div><label>رقم البطاقة (تجريبي)</label><input id="fCard" placeholder="4242 4242 4242 4242" inputmode="numeric" maxlength="19"></div>
+          <div class="cols">
+            <div><label>الانتهاء</label><input id="fExp" placeholder="12/28" maxlength="5"></div>
+            <div><label>CVV</label><input id="fCvv" placeholder="123" maxlength="4" inputmode="numeric"></div>
+          </div>
+        </div>
+        <div class="note">الدفع هنا تجريبي للعرض فقط ولا يتم خصم أي مبلغ. جرّب البطاقة 4242 4242 4242 4242 بأي تاريخ وCVV. عند التنفيذ الحقيقي يرتبط الدفع ببوابة دفع باسم المحل.</div>
+      </div>
+      <div class="err" id="orderErr"></div>
+      <button class="btn" id="submitOrder" style="margin-top:10px">تأكيد الطلب</button>
+    </div>
+    <div class="panel confirm hidden" id="confirmPanel"></div>
+  </section>
+
+  <section id="track">
+    <h2>تتبع طلبك</h2>
+    <p class="sub">أدخل رقم الطلب اللي وصلك عند التأكيد.</p>
+    <div class="panel">
+      <div class="cols" style="grid-template-columns:2fr 1fr">
+        <input id="trackCode" placeholder="مثال: DQ-1001-AB12" style="direction:ltr;text-align:left">
+        <button class="btn" id="trackBtn">تتبع</button>
+      </div>
+      <div class="err" id="trackErr"></div>
+      <div id="trackResult"></div>
+    </div>
+  </section>
+
+  <section id="admin">
+    <h2>لوحة تحكم المحل</h2>
+    <p class="sub">خاصة بصاحب المحل فقط — الزبون ما له دخول عليها.</p>
+    <div class="panel" id="loginPanel">
+      <label>كلمة سر صاحب المحل (PIN)</label>
+      <div class="cols" style="grid-template-columns:2fr 1fr">
+        <input id="pin" type="password" placeholder="••••" inputmode="numeric">
+        <button class="btn" id="loginBtn">دخول</button>
+      </div>
+      <div class="err" id="loginErr"></div>
+      <p class="sub" style="margin-top:8px">للتجربة: كلمة السر الافتراضية 1234 — وتتغير من متغيرات البيئة عند النشر.</p>
+    </div>
+    <div class="panel hidden" id="adminPanel">
+      <div class="tabs" id="adminTabs">
+        <button data-tab="orders" class="active">الطلبات</button>
+        <button data-tab="report">تقارير المبيعات</button>
+        <button data-tab="menu">إدارة المنيو والأسعار</button>
+        <button data-tab="settings">الإعدادات</button>
+        <button id="logoutBtn" style="margin-inline-start:auto">تسجيل خروج</button>
+      </div>
+      <div id="tab-orders"></div>
+      <div id="tab-report" class="hidden"></div>
+      <div id="tab-menu" class="hidden"></div>
+      <div id="tab-settings" class="hidden"></div>
+    </div>
+  </section>
+
+  <section id="offer">
+    <h2>عرضنا لأصحاب المحلات</h2>
+    <p class="sub">موقع بهوية محلك والمنيو الخاص فيك، بدل الاعتماد على إنستجرام بس.</p>
+    <div class="offer">
+      <div class="card">
+        <h3>صفحة واحدة احترافية</h3>
+        <div class="big">999 درهم</div>
+        <ul><li>منيو وأسعار وصور</li><li>زر طلب واتساب وموقع وخريطة</li><li>عربي وإنجليزي، سريع على الجوال</li></ul>
+      </div>
+      <div class="card" style="border-color:var(--gold)">
+        <h3>موقع كامل بنظام طلبات</h3>
+        <div class="big">يبدأ من 1,499 درهم</div>
+        <ul><li>طلب ودفع أونلاين ورقم طلب وتتبع حالة</li><li>لوحة تحكم وتقارير مبيعات وإدارة منيو وأسعار</li><li>إشعار واتساب للمحل مع كل طلب</li></ul>
+      </div>
+    </div>
+    <div class="note">الدفع في هذا النموذج تجريبي. عند التنفيذ الحقيقي يتم ربط بوابة دفع باسم المحل، وإشعارات الواتساب التلقائية تحتاج رقم واتساب أعمال باسم المحل.</div>
+  </section>
+</main>
+<footer>دار القهوة — نموذج تجريبي لعرض نظام الطلبات على أصحاب المحلات</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AED=n=>Number(n).toLocaleString('ar-AE')+' درهم';
+let menu=[], cart={}, cat='all', shopWhats='971500000000', token=sessionStorage.getItem('ownerToken')||'';
+const STATUS={new:'جديد',preparing:'قيد التحضير',ready:'جاهز',delivered:'تم التسليم',cancelled:'ملغي'};
+const PAY={card:'بطاقة أونلاين',applepay:'Apple Pay',cash:'نقدًا'};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+async function api(path,opts={}){const r=await fetch(path,{headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...opts});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'حدث خطأ');return d}
+
+async function loadMenu(){menu=await api('/api/menu');renderMenu();renderCart()}
+async function loadSettings(){try{shopWhats=(await api('/api/settings')).whatsapp||shopWhats}catch(e){}}
+function renderMenu(){
+  const items=menu.filter(m=>cat==='all'||m.cat===cat);
+  $('#menuGrid').innerHTML=items.length?items.map(m=>`
+    <div class="card"><div class="emoji">${esc(m.emoji||'☕')}</div>
+      <h3>${esc(m.nameAr)}</h3><div class="en">${esc(m.nameEn||'')}</div>
+      <p class="desc">${esc(m.descAr||'')}</p>
+      <div class="row"><span class="price">${AED(m.price)}</span>
+      ${cart[m.id]?`<span class="qty"><button onclick="chg('${m.id}',1)">+</button><b>${cart[m.id]}</b><button onclick="chg('${m.id}',-1)">−</button></span>`
+      :`<button class="btn small" onclick="chg('${m.id}',1)">أضف للسلة</button>`}
+      </div></div>`).join(''):'<p class="sub">لا توجد أصناف في هذا التصنيف حاليًا.</p>';
+}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderMenu();renderCart()}
+function cartItems(){return Object.entries(cart).map(([id,qty])=>({...menu.find(m=>m.id===id),qty})).filter(i=>i.nameAr)}
+function renderCart(){
+  const items=cartItems();
+  $('#cartBox').innerHTML=items.length?items.map(i=>`
+    <div class="cartline"><span>${esc(i.emoji||'')} ${esc(i.nameAr)}</span>
+    <span class="qty"><button onclick="chg('${i.id}',1)">+</button><b>${i.qty}</b><button onclick="chg('${i.id}',-1)">−</button></span>
+    <b>${AED(i.price*i.qty)}</b></div>`).join('')
+    :'<p class="sub">سلتك فاضية — اختر صنفًا من المنيو فوق.</p>';
+  const total=items.reduce((s,i)=>s+i.price*i.qty,0);
+  $('#cartTotal').textContent=items.length?'الإجمالي: '+AED(total):'';
+}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.cat;$$('#cats button').forEach(x=>x.classList.toggle('active',x===b));renderMenu()});
+$$('input[name=type]').forEach(r=>r.addEventListener('change',()=>$('#addrBox').classList.toggle('hidden',document.querySelector('input[name=type]:checked').value!=='delivery')));
+$$('input[name=pay]').forEach(r=>r.addEventListener('change',()=>$('#cardBox').classList.toggle('hidden',document.querySelector('input[name=pay]:checked').value!=='card')));
+$('#fCard').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim()});
+
+$('#submitOrder').addEventListener('click',async()=>{
+  const err=$('#orderErr');err.textContent='';
+  const items=cartItems();
+  if(!items.length)return err.textContent='أضف صنفًا واحدًا على الأقل من المنيو.';
+  const name=$('#fName').value.trim(),phone=$('#fPhone').value.trim();
+  if(!name||phone.replace(/\D/g,'').length<7)return err.textContent='أدخل الاسم ورقم هاتف صحيح.';
+  const type=document.querySelector('input[name=type]:checked').value;
+  const payment=document.querySelector('input[name=pay]:checked').value;
+  if(type==='delivery'&&!$('#fAddress').value.trim())return err.textContent='أدخل عنوان التوصيل.';
+  if(payment==='card'){
+    if($('#fCard').value.replace(/\D/g,'').length!==16)return err.textContent='أدخل رقم بطاقة من 16 رقمًا — للتجربة: 4242 4242 4242 4242.';
+    if(!/^\d{2}\/\d{2}$/.test($('#fExp').value.trim())||$('#fCvv').value.trim().length<3)return err.textContent='أكمل تاريخ الانتهاء وCVV.';
+  }
+  const btn=$('#submitOrder');btn.disabled=true;btn.textContent='جاري إرسال الطلب…';
+  try{
+    const o=await api('/api/orders',{method:'POST',body:JSON.stringify({name,phone,type,address:$('#fAddress').value.trim(),payment,items:items.map(i=>({id:i.id,qty:i.qty}))})});
+    const lines=items.map(i=>`• ${i.nameAr} × ${i.qty} = ${i.price*i.qty} درهم`).join('\n');
+    const msg=`طلب جديد من الموقع\nرقم الطلب: ${o.code}\nالاسم: ${name}\nالهاتف: ${phone}\n${type==='delivery'?'توصيل: '+$('#fAddress').value.trim():'استلام من المحل'}\n${lines}\nالإجمالي: ${o.total} درهم\nالدفع: ${PAY[payment]}${o.paid?' (مدفوع أونلاين)':''}`;
+    $('#confirmPanel').innerHTML=`
+      <div style="font-size:52px">✅</div><h2>وصل طلبك، شكرًا ${esc(name)}!</h2>
+      <p class="sub" style="margin:6px 0">رقم طلبك</p><div class="code">${esc(o.code)}</div>
+      ${o.paid?`<div class="paidbadge">مدفوع أونلاين ✓</div><p class="sub">مرجع الدفع التجريبي: ${esc(o.payRef||'')}</p>`:'<div class="cashbadge">الدفع نقدًا عند الاستلام</div>'}
+      <p>الإجمالي: <b>${AED(o.total)}</b></p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px">
+        <a class="btn green" target="_blank" rel="noopener" href="https://wa.me/${esc(shopWhats)}?text=${encodeURIComponent(msg)}">إشعار المحل واتساب</a>
+        <button class="btn ghost" onclick="trackOrder('${esc(o.code)}')">تتبع حالته</button>
+      </div>`;
+    $('#confirmPanel').classList.remove('hidden');
+    $('#confirmPanel').scrollIntoView({behavior:'smooth'});
+    cart={};renderMenu();renderCart();toast('تم إرسال طلبك بنجاح');
+  }catch(e){err.textContent=e.message}
+  btn.disabled=false;btn.textContent='تأكيد الطلب';
+});
+
+async function trackOrder(code){
+  code=(code||$('#trackCode').value).trim().toUpperCase();
+  $('#trackCode').value=code;$('#trackErr').textContent='';
+  if(!code)return $('#trackErr').textContent='أدخل رقم الطلب.';
+  try{
+    const o=await api('/api/track/'+encodeURIComponent(code));
+    const steps=['new','preparing','ready','delivered'];
+    const idx=steps.indexOf(o.status);
+    $('#trackResult').innerHTML=`
+      <div class="head" style="display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:14px">
+        <b style="direction:ltr">${esc(o.code)}</b><span class="status ${o.status}">${STATUS[o.status]||o.status}</span></div>
+      ${o.status==='cancelled'?'<p class="err">هذا الطلب ملغي — تواصل مع المحل لأي استفسار.</p>':`
+      <div class="timeline">${steps.map((s,i)=>`<div class="tstep ${i<=idx?'done':''}"><div class="dot">${i<=idx?'✓':i+1}</div>${STATUS[s]}</div>`).join('')}</div>`}
+      ${o.items.map(i=>`<div class="cartline"><span>${esc(i.nameAr)} × ${i.qty}</span><b>${AED(i.price*i.qty)}</b></div>`).join('')}
+      <div class="total">الإجمالي: ${AED(o.total)} ${o.paid?'· <span class="ok">مدفوع أونلاين</span>':'· الدفع نقدًا'}</div>
+      <button class="btn ghost small" style="margin-top:10px" onclick="trackOrder('${esc(o.code)}')">تحديث الحالة</button>`;
+    document.getElementById('track').scrollIntoView({behavior:'smooth'});
+  }catch(e){$('#trackErr').textContent=e.message;$('#trackResult').innerHTML=''}
+}
+$('#trackBtn').addEventListener('click',()=>trackOrder());
+
+/* لوحة المحل */
+function showAdmin(on){$('#loginPanel').classList.toggle('hidden',on);$('#adminPanel').classList.toggle('hidden',!on);if(on)loadOrders()}
+$('#loginBtn').addEventListener('click',async()=>{
+  $('#loginErr').textContent='';
+  try{const d=await api('/api/admin/login',{method:'POST',body:JSON.stringify({pin:$('#pin').value})});
+    token=d.token;sessionStorage.setItem('ownerToken',token);showAdmin(true);toast('أهلًا بك في لوحة المحل');
+  }catch(e){$('#loginErr').textContent=e.message}
+});
+$('#logoutBtn').addEventListener('click',()=>{token='';sessionStorage.removeItem('ownerToken');showAdmin(false)});
+$('#adminTabs').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-tab]');if(!b)return;
+  $$('#adminTabs button[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
+  ['orders','report','menu','settings'].forEach(t=>$('#tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));
+  ({orders:loadOrders,report:()=>loadReport(7),menu:loadAdminMenu,settings:loadSettingsTab})[b.dataset.tab]();
+});
+const waPhone=p=>{let d=String(p).replace(/\D/g,'');if(d.startsWith('0'))d='971'+d.slice(1);return d};
+async function loadOrders(){
+  const box=$('#tab-orders');box.innerHTML='<p class="sub">جاري التحميل…</p>';
+  try{
+    const orders=await api('/api/admin/orders');
+    box.innerHTML=(orders.length?orders.map(o=>`
+      <div class="order"><div class="head">
+        <b style="direction:ltr">${esc(o.code)}</b>
+        <span class="status ${o.status}">${STATUS[o.status]}</span></div>
+        <p>${esc(o.name)} · <span style="direction:ltr">${esc(o.phone)}</span> · ${o.type==='delivery'?'توصيل: '+esc(o.address):'استلام من المحل'}</p>
+        <p class="sub" style="margin:0">${o.items.map(i=>esc(i.nameAr)+' × '+i.qty).join('، ')}</p>
+        <p>الإجمالي <b>${AED(o.total)}</b> · ${PAY[o.payment]} ${o.paid?'<span class="ok">· مدفوع أونلاين</span>':''} · ${new Date(o.createdAt).toLocaleString('ar-AE')}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
+          <label style="margin:0">الحالة:</label>
+          <select onchange="setStatus('${esc(o.code)}',this.value)">
+            ${Object.entries(STATUS).map(([v,l])=>`<option value="${v}" ${v===o.status?'selected':''}>${l}</option>`).join('')}
+          </select>
+          <a class="btn green small" target="_blank" rel="noopener" href="https://wa.me/${waPhone(o.phone)}?text=${encodeURIComponent('مرحبًا '+o.name+'، بخصوص طلبك '+o.code+' من دار القهوة: حالته الآن «'+STATUS[o.status]+'».')}">واتساب الزبون</a>
+        </div></div>`).join(''):'<p class="sub">لا توجد طلبات بعد — جرّب تطلب من المنيو فوق وارجع هنا.</p>')
+      +'<button class="btn ghost small" onclick="loadOrders()">تحديث الطلبات</button>';
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+async function setStatus(code,status){try{await api('/api/admin/orders/'+encodeURIComponent(code)+'/status',{method:'POST',body:JSON.stringify({status})});toast('تم تحديث حالة الطلب');loadOrders()}catch(e){toast(e.message)}}
+
+let lastReport=null;
+async function loadReport(days){
+  const box=$('#tab-report');box.innerHTML='<p class="sub">جاري التحميل…</p>';
+  try{
+    const r=await api('/api/admin/report?days='+days);lastReport=r;
+    const diff=r.prevSales?Math.round((r.totalSales-r.prevSales)/r.prevSales*100):null;
+    const entries=Object.entries(r.byDay).sort();
+    const max=Math.max(1,...entries.map(e=>e[1]));
+    box.innerHTML=`
+      <div class="tabs">${[7,30,90].map(d=>`<button class="${d===days?'active':''}" onclick="loadReport(${d})">آخر ${d} يوم</button>`).join('')}
+      <button onclick="downloadCsv()">تنزيل CSV</button></div>
+      <div class="stats">
+        <div class="stat"><b>${AED(r.totalSales)}</b><span>إجمالي المبيعات${diff!==null?' ('+(diff>=0?'+':'')+diff+'% عن الفترة السابقة)':''}</span></div>
+        <div class="stat"><b>${r.orders}</b><span>طلب</span></div>
+        <div class="stat"><b>${AED(r.avg)}</b><span>متوسط قيمة الطلب</span></div>
+        <div class="stat"><b>${r.itemsSold}</b><span>صنف مباع</span></div>
+        <div class="stat"><b>${r.pickup} / ${r.delivery}</b><span>استلام / توصيل</span></div>
+        <div class="stat"><b>${r.cancelled}</b><span>طلب ملغي</span></div>
+        <div class="stat"><b>${r.peakHour?r.peakHour[0]+':00':'—'}</b><span>ساعة الذروة</span></div>
+      </div>
+      <h3>المبيعات يوم بيوم</h3>
+      ${entries.length?`<div class="chart">${entries.map(([d,v])=>`<div class="bar" style="height:${Math.max(4,v/max*100)}%"><span>${v}</span></div>`).join('')}</div>
+      <div class="chartlabels">${entries.map(([d])=>`<div>${d.slice(5)}</div>`).join('')}</div>`:'<p class="sub">لا مبيعات في هذه الفترة بعد.</p>'}
+      <div class="cols" style="margin-top:18px">
+        <div><h3>حسب طريقة الدفع</h3>
+          <div class="cartline"><span>بطاقة أونلاين</span><b>${AED(r.pay.card)}</b></div>
+          <div class="cartline"><span>Apple Pay</span><b>${AED(r.pay.applepay)}</b></div>
+          <div class="cartline"><span>نقدًا</span><b>${AED(r.pay.cash)}</b></div></div>
+        <div><h3>الأكثر مبيعًا</h3>
+          ${r.best.length?r.best.map(([n,q])=>`<div class="cartline"><span>${esc(n)}</span><b>${q}</b></div>`).join(''):'<p class="sub">—</p>'}</div>
+      </div>`;
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+function downloadCsv(){
+  if(!lastReport)return;
+  const r=lastReport;
+  let csv='﻿اليوم,المبيعات (درهم)\n'+Object.entries(r.byDay).sort().map(([d,v])=>d+','+v).join('\n');
+  csv+=`\n\nإجمالي المبيعات,${r.totalSales}\nعدد الطلبات,${r.orders}\nمتوسط الطلب,${r.avg}\nأصناف مباعة,${r.itemsSold}\nبطاقة,${r.pay.card}\nApple Pay,${r.pay.applepay}\nنقدًا,${r.pay.cash}\n`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='sales-report-'+r.days+'days.csv';a.click();URL.revokeObjectURL(a.href);
+}
+
+async function loadAdminMenu(){
+  const box=$('#tab-menu');box.innerHTML='<p class="sub">جاري التحميل…</p>';
+  try{
+    const items=await api('/api/admin/menu');
+    box.innerHTML=`
+      <h3>إضافة صنف جديد</h3>
+      <div class="cols">
+        <div><label>الاسم بالعربي</label><input id="nName" placeholder="مثال: سبانش لاتيه"></div>
+        <div><label>الاسم بالإنجليزي</label><input id="nEn" placeholder="Spanish Latte"></div>
+        <div><label>الوصف</label><input id="nDesc" placeholder="وصف قصير"></div>
+        <div class="cols">
+          <div><label>السعر (درهم)</label><input id="nPrice" type="number" min="0" placeholder="20"></div>
+          <div><label>التصنيف</label><select id="nCat"><option value="coffee">قهوة</option><option value="bakery">مخبوزات</option><option value="food">أكل</option></select></div>
+        </div>
+      </div>
+      <button class="btn small" style="margin:14px 0 22px" onclick="addItem()">إضافة الصنف</button>
+      <h3>الأصناف الحالية</h3>
+      ${items.map(m=>`
+      <div class="menurow" style="${m.visible?'':'opacity:.55'}">
+        <span style="font-size:24px">${esc(m.emoji||'☕')}</span>
+        <input class="grow" id="name-${m.id}" value="${esc(m.nameAr)}">
+        <input id="price-${m.id}" type="number" min="0" value="${m.price}" style="width:90px"> درهم
+        <button class="iconbtn" onclick="editItem('${m.id}')">حفظ</button>
+        <button class="iconbtn" onclick="menuAction('${m.id}','toggle')">${m.visible?'إخفاء':'إظهار'}</button>
+        <button class="iconbtn" onclick="menuAction('${m.id}','up')" title="تقديم">↑</button>
+        <button class="iconbtn" onclick="menuAction('${m.id}','down')" title="تأخير">↓</button>
+        <button class="iconbtn" style="color:var(--red)" onclick="if(confirm('حذف «${esc(m.nameAr)}» نهائيًا؟'))menuAction('${m.id}','delete')">حذف</button>
+      </div>`).join('')}
+      <p class="sub">أي تعديل يظهر في منيو الزبائن فورًا، والطلبات الجديدة تتحسب بالسعر الجديد.</p>`;
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+async function addItem(){
+  const nameAr=$('#nName').value.trim();if(!nameAr)return toast('أدخل اسم الصنف');
+  try{await api('/api/admin/menu',{method:'POST',body:JSON.stringify({nameAr,nameEn:$('#nEn').value.trim(),descAr:$('#nDesc').value.trim(),price:+$('#nPrice').value||0,cat:$('#nCat').value,emoji:'☕'})});
+  toast('تمت إضافة الصنف');loadAdminMenu();loadMenu()}catch(e){toast(e.message)}
+}
+async function editItem(id){
+  try{await api('/api/admin/menu/'+id,{method:'POST',body:JSON.stringify({action:'edit',nameAr:$('#name-'+id).value.trim(),price:+$('#price-'+id).value||0})});
+  toast('تم حفظ التعديل');loadAdminMenu();loadMenu()}catch(e){toast(e.message)}
+}
+async function menuAction(id,action){
+  try{await api('/api/admin/menu/'+id,{method:'POST',body:JSON.stringify({action})});
+  toast('تم');loadAdminMenu();loadMenu()}catch(e){toast(e.message)}
+}
+function loadSettingsTab(){
+  $('#tab-settings').innerHTML=`
+    <label>رقم واتساب المحل (بمفتاح الدولة، بدون +)</label>
+    <div class="cols" style="grid-template-columns:2fr 1fr">
+      <input id="waNum" value="${esc(shopWhats)}" style="direction:ltr;text-align:left" placeholder="9715xxxxxxxx">
+      <button class="btn" onclick="saveWhats()">حفظ الرقم</button>
+    </div>
+    <p class="sub" style="margin-top:10px">زر «إشعار المحل واتساب» بعد تأكيد الطلب يفتح واتساب برسالة جاهزة على هذا الرقم. الإشعار التلقائي الكامل يحتاج واتساب أعمال باسم المحل عند التنفيذ الحقيقي.</p>
+    <div class="note">غيّر كلمة سر اللوحة من متغير البيئة OWNER_PIN في إعدادات الاستضافة، ولا تتركها 1234 على موقع منشور.</div>`;
+}
+async function saveWhats(){
+  try{const d=await api('/api/admin/whatsapp',{method:'POST',body:JSON.stringify({whatsapp:$('#waNum').value})});
+  shopWhats=d.whatsapp;toast('تم حفظ رقم الواتساب')}catch(e){toast(e.message)}
+}
+
+loadMenu().catch(()=>{$('#menuGrid').innerHTML='<p class="err">تعذر تحميل المنيو — تأكد أن السيرفر شغال.</p>'});
+loadSettings();
+if(token)showAdmin(true);
+</script>
+</body>
+</html>

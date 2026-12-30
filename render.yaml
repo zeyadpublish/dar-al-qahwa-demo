@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: dar-al-qahwa-demo
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    envVars:
+      - key: OWNER_PIN
+        sync: false
