@@ -247,7 +247,7 @@ body.noscroll{overflow:hidden}
 
   <section id="menu" class="reveal">
     <h2>المنيو</h2>
-    <p class="sub">اختر أصنافك وحدد الكمية، وبعدها أكمل الطلب تحت.</p>
+    <p class="sub">اختر أصنافك وحدد الكمية، وبعدها أكمل الطلب من السلة.</p>
     <div class="cats" id="cats">
       <button data-cat="all" class="active">الكل</button>
       <button data-cat="coffee">قهوة</button>
@@ -390,6 +390,7 @@ function cartItems(){return Object.entries(cart).map(([id,qty])=>({...menu.find(
 function renderCart(){
   const items=cartItems();
   const count=items.reduce((s,i)=>s+i.qty,0);
+  const total=items.reduce((s,i)=>s+i.price*i.qty,0);
   const cc=$('#cartCount');cc.textContent=count;cc.classList.toggle('hidden',!count);
   $('#drawerBody').innerHTML=items.length?items.map(i=>`
     <div class="drawerline"><img src="${itemImg(i)}" alt="">
