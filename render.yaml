@@ -3,6 +3,7 @@ services:
     name: dar-al-qahwa-demo
     runtime: node
     plan: free
+    autoDeploy: true
     buildCommand: ""
     startCommand: node server.js
     envVars:
